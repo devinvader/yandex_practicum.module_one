@@ -7,9 +7,9 @@ import lombok.Data;
 
 @Data
 @Builder
-public class PostListDto {
-    private List<PostDto> posts;
+public class PageResponseDto<T> {
+	private List<T> posts;
     private boolean hasPrev;
     private boolean hasNext;
-    private int page;
+    private int lastPage;
 }
