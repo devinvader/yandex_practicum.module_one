@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
-import ru.devinvader.blogapp.configuration.RestConfiguration;
 import ru.devinvader.blogapp.repository.CommentsRepository;
 import ru.devinvader.blogapp.repository.ImagesRepository;
 import ru.devinvader.blogapp.repository.PostsRepository;
@@ -22,19 +21,19 @@ import ru.devinvader.blogapp.repository.impl.JdbcH2TagRepository;
 @EnableWebMvc
 @Import({
 		TestDataSourceConfiguration.class,
-		RestConfiguration.class,
-		MapperTestConfiguration.class
+		ServiceTestConfiguration.class
 })
 @ComponentScan({
+		"ru.devinvader.blogapp.configuration",
 		"ru.devinvader.blogapp.controller",
-		"ru.devinvader.blogapp.service",
 		"ru.devinvader.blogapp.advice"
 })
 public class IntegrationTestConfiguration {
 
 	@Bean
 	@Primary
-	public PostsRepository postsRepository(NamedParameterJdbcTemplate jdbcTemplate, CommentsRepository commentsRepository, TagRepository tagRepository) {
+	public PostsRepository postsRepository(NamedParameterJdbcTemplate jdbcTemplate,
+			CommentsRepository commentsRepository, TagRepository tagRepository) {
 		return new JdbcH2PostRepository(jdbcTemplate, commentsRepository, tagRepository);
 	}
 
