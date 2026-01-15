@@ -79,10 +79,9 @@ public class PostService {
 	}
 
 	public void delete(Long id) {
-		if (!isPostExists(id)) {
+		if (!postRepository.delete(id)) {
 			throw new PostNotFoundException(id);
 		}
-		postRepository.delete(id);
 	}
 
 	public Integer incrementLikes(Long id) {

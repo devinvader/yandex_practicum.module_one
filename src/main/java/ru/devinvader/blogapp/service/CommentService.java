@@ -59,14 +59,6 @@ public class CommentService {
 	}
 
 	public void deleteComment(Long postId, Long commentId) {
-		Comment comment = commentRepository.findById(commentId)
-				.orElseThrow(() -> new CommentNotFoundException(commentId));
-
-		// Проверяем, что комментарий принадлежит указанному посту
-		if (!comment.getPostId().equals(postId)) {
-			throw new CommentNotFoundException(commentId);
-		}
-
 		if (!commentRepository.delete(commentId)) {
 			throw new CommentNotFoundException(commentId);
 		}
