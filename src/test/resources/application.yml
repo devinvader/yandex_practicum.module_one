@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: blogapp
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/migrations/schema.sql
+  mvc:
+    cors:
+      mapping:
+        - path: /api/**
+          allowed-origins:
+            - http://localhost
+            - https://localhost
+          allowed-methods:
+            - GET
+            - POST
+            - PUT
+            - DELETE
+            - OPTIONS
+          allowed-headers: "*"
+          exposed-headers: "*"
+          allow-credentials: true
+          max-age: 3600
