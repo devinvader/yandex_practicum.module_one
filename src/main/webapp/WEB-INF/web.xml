@@ -1,0 +1,30 @@
+<web-app>
+  <display-name>Back blog app</display-name>
+  <servlet>
+    <!-- Spring front controller -->
+    <servlet-name>app</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <!-- Main context configuration -->
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+      <param-value>ru.devinvader.blogapp.BlogApplicationConfiguration</param-value>
+    </init-param>
+    <!-- Annotation based context -->
+    <init-param>
+      <param-name>contextClass</param-name>
+      <param-value>org.springframework.web.context.support.AnnotationConfigWebApplicationContext</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+    <!-- Multipart configuration -->
+    <multipart-config>
+      <max-file-size>5242880</max-file-size> <!-- 5MB -->
+      <max-request-size>20971520</max-request-size> <!-- 20MB -->
+    </multipart-config>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>app</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+
+</web-app>
