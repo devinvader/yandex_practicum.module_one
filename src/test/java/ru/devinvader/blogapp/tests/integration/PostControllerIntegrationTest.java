@@ -7,39 +7,21 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.datasource.init.DataSourceInitializer;
-import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
-import ru.devinvader.blogapp.config.IntegrationTestConfiguration;
 import ru.devinvader.blogapp.dto.CreatePostRequestDto;
 import ru.devinvader.blogapp.dto.UpdatePostRequestDto;
 import ru.devinvader.blogapp.matcher.TagsMatcher;
 import tools.jackson.databind.ObjectMapper;
 
-@SpringJUnitWebConfig(classes = { IntegrationTestConfiguration.class })
-public class PostControllerIntegrationTest {
+public class PostControllerIntegrationTest extends IntegrationBaseTest {
 
-	@Autowired
-	private WebApplicationContext wac;
-	@Autowired
-	private DataSourceInitializer databaseInitializer;
-
+    @Autowired
 	private MockMvc mockMvc;
-	private final ObjectMapper objectMapper = new ObjectMapper();
-
-	@BeforeEach
-	public void setup() throws Exception {
-		mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
-		databaseInitializer.destroy();
-		databaseInitializer.afterPropertiesSet();
-	}
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
 	@Test
 	void searchPosts_shouldReturn200AndArrayWithPagination() throws Exception {

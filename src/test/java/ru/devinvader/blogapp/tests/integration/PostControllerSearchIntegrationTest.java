@@ -3,30 +3,14 @@ package ru.devinvader.blogapp.tests.integration;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
-import ru.devinvader.blogapp.config.IntegrationTestConfiguration;
-import ru.devinvader.blogapp.extension.DatabaseTestExtension;
+public class PostControllerSearchIntegrationTest extends IntegrationBaseTest {
 
-@SpringJUnitWebConfig(classes = { IntegrationTestConfiguration.class })
-@DatabaseTestExtension
-public class PostControllerSearchIntegrationTest {
-
-	@Autowired
-	private WebApplicationContext wac;
-
+    @Autowired
 	private MockMvc mockMvc;
-
-	@BeforeEach
-	public void setup() throws Exception {
-		mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
-	}
 
 	@Test
 	void search_byTitle_shouldReturnMatchingPosts() throws Exception {
