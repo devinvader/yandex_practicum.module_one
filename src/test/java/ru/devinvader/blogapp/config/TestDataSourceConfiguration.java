@@ -32,7 +32,7 @@ public class TestDataSourceConfiguration {
 		initializer.setDataSource(dataSource);
 
 		ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
-		populator.addScript(new ClassPathResource("schema.sql"));
+		populator.addScript(new ClassPathResource("db/migrations/schema.sql"));
 		populator.addScript(new ClassPathResource("test_data.sql"));
 		initializer.setDatabasePopulator(populator);
 
