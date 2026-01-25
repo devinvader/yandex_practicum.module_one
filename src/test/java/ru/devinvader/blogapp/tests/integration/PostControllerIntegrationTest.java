@@ -17,12 +17,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import ru.devinvader.blogapp.config.IntegrationTestConfiguration;
 import ru.devinvader.blogapp.dto.CreatePostRequestDto;
 import ru.devinvader.blogapp.dto.UpdatePostRequestDto;
 import ru.devinvader.blogapp.matcher.TagsMatcher;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringJUnitWebConfig(classes = { IntegrationTestConfiguration.class })
 public class PostControllerIntegrationTest {
