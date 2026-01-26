@@ -12,9 +12,9 @@ import org.springframework.test.context.jdbc.Sql;
         "spring.datasource.driver-class-name=org.h2.Driver"
 })
 @Sql(scripts = {
-        "classpath:db/migrations/reset_tables.sql",
+        "classpath:db/test/reset_tables.sql",
         "classpath:db/migrations/schema.sql",
-        "classpath:db/migrations/test_data.sql"
+        "classpath:db/test/test_data.sql"
 }, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
 public class IntegrationBaseTest {
 }
