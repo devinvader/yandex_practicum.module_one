@@ -1,42 +1,29 @@
 package ru.devinvader.blogapp.tests.services;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
-import ru.devinvader.blogapp.config.ServiceTestConfiguration;
-import ru.devinvader.blogapp.domain.PageResult;
 import ru.devinvader.blogapp.domain.Post;
 import ru.devinvader.blogapp.dto.CreatePostRequestDto;
-import ru.devinvader.blogapp.dto.PageResponseDto;
 import ru.devinvader.blogapp.dto.PostDto;
 import ru.devinvader.blogapp.dto.UpdatePostRequestDto;
 import ru.devinvader.blogapp.exceptions.PostNotFoundException;
 import ru.devinvader.blogapp.repository.PostsRepository;
-import ru.devinvader.blogapp.repository.search.SearchSpecification;
 import ru.devinvader.blogapp.service.PostService;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringJUnitConfig({ ServiceTestConfiguration.class })
-class PostServiceTest {
+class PostServiceTest extends ServiceBaseTest {
 
 	@Autowired
 	private PostsRepository postRepository;
 
 	@Autowired
 	private PostService postService;
-
-	@AfterEach
-	void resetMocks() {
-		reset(postRepository);
-	}
 
 	@Test
 	void givenCreatePostDto_whenCreate_thenShouldCallRepositoryAndMapper() {

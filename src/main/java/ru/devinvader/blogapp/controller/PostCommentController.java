@@ -21,7 +21,7 @@ import ru.devinvader.blogapp.service.CommentService;
 @RestController
 @RequestMapping("/api/posts/{postId}/comments")
 @RequiredArgsConstructor
-class PostCommentController {
+public class PostCommentController {
 
 	private final CommentService commentService;
 

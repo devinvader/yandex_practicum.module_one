@@ -4,9 +4,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
-import ru.devinvader.blogapp.config.MapperTestConfiguration;
+import org.springframework.boot.test.context.SpringBootTest;
 import ru.devinvader.blogapp.domain.PageResult;
 import ru.devinvader.blogapp.dto.PageResponseDto;
 import ru.devinvader.blogapp.mapper.PageResponseMapper;
@@ -16,7 +15,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringJUnitConfig(classes = MapperTestConfiguration.class)
+@SpringBootTest(classes = PageResponseMapper.class)
 class PageResponseMapperTest {
 
 	@Autowired

@@ -1,8 +1,4 @@
 -- Тестовые данные для интеграционного тестирования
-
--- Удаление
-DELETE FROM posts;
-DELETE FROM tags;
 -- Инициализация
 -- Создание тестовых тегов
 INSERT INTO tags (id, name) VALUES

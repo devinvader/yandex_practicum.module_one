@@ -3,10 +3,9 @@ package ru.devinvader.blogapp.matcher;
 import java.util.Collection;
 import java.util.List;
 
+import lombok.RequiredArgsConstructor;
 import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
-
-import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class TagsMatcher extends BaseMatcher<List<String>> {

@@ -6,10 +6,10 @@
 ## Технологический стек
 
 - Java 21
-- Spring Framework 6.2.15
+- Spring Boot 4.0.2
   - Spring Web MVC
   - Spring Data JDBC
-- Maven
+- Gradle
 - Jackson
 - Lombok
 - Database: H2
@@ -62,21 +62,20 @@ src/test/resources/test_data.sql используется для заполне�
 ### Требования
 
 - Java 21
-- Maven 3.8+
-- Apache Tomcat 9+
+- Gradle 9.2.1 (или использование ./gradlew)
 
 ### Сборка проекта
 
 ```bash
-mvn clean package
+gradle clean build
 ```
 
 ### Развертывание
 
-Собранный WAR файл необходимо поместить в директорию `webapps` сервера Tomcat:
-
+После команды будет собран Executable JAR файл.
+Запуск:
 ```bash
-cp target/blogapp.war $TOMCAT_HOME/webapps/ROOT.war
+java -jar build/libs/blogapp-0.0.1-SNAPSHOT.jar
 ```
 
 Сервис будет доступен по http://localhost:8080/*.
@@ -85,12 +84,14 @@ cp target/blogapp.war $TOMCAT_HOME/webapps/ROOT.war
 
 ### Конфигурация
 
-Приложение использует H2 базу данных, которая хранится в файле `./data/blogdb`.
-Конфигурация базы данных находится в файле `src/main/resources/application.properties`:
+Приложение использует H2 базу данных (в памяти).
+Конфигурация базы данных находится в файле `src/main/resources/application.yml`:
 
 ```properties
-spring.datasource.url=jdbc:h2:file:./data/blogdb
-spring.datasource.username=sa
-spring.datasource.password=
-spring.datasource.driver-class-name=org.h2.Driver
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
 ```

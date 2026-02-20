@@ -13,28 +13,39 @@ import lombok.RequiredArgsConstructor;
  */
 @RequiredArgsConstructor
 public class TagSearchSpecification implements SearchSpecification {
-	private final List<String> tags;
+    private final List<String> tags;
 
-	@Override
-	public String getWhereClause() {
-		if (tags == null || tags.isEmpty()) {
-			return "";
-		}
-		return "LOWER(t.name) IN (:tags)";
-	}
+    @Override
+    public String getWhereClause() {
+        if (tags == null || tags.isEmpty()) {
+            return "";
+        }
 
-	@Override
-	public Map<String, Object> getParameters() {
-		if (tags == null || tags.isEmpty()) {
-			return Collections.emptyMap();
-		}
-		Map<String, Object> params = new HashMap<>();
-		params.put("tags", tags.stream().map(String::toLowerCase).toList());
-		return params;
-	}
+        // Для каждого тега создаем EXISTS подзапрос
+        StringBuilder whereClause = new StringBuilder();
+        for (int i = 0; i < tags.size(); i++) {
+            if (i > 0) {
+                whereClause.append(" AND ");
+            }
+            whereClause.append("EXISTS (SELECT 1 FROM posts_tags pt JOIN tags t ON pt.tag_id = t.id WHERE pt.post_id = p.id AND LOWER(t.name) = :tag").append(i).append(")");
+        }
+        return whereClause.toString();
+    }
 
-	@Override
-	public boolean isEmpty() {
-		return tags == null || tags.isEmpty();
-	}
+    @Override
+    public Map<String, Object> getParameters() {
+        if (tags == null || tags.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        Map<String, Object> params = new HashMap<>();
+        for (int i = 0; i < tags.size(); i++) {
+            params.put("tag" + i, tags.get(i).toLowerCase());
+        }
+        return params;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return tags == null || tags.isEmpty();
+    }
 }

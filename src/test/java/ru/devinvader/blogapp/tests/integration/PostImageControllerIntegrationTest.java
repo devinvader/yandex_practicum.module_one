@@ -3,7 +3,6 @@ package ru.devinvader.blogapp.tests.integration;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -11,27 +10,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
-import ru.devinvader.blogapp.config.IntegrationTestConfiguration;
-import ru.devinvader.blogapp.extension.DatabaseTestExtension;
+public class PostImageControllerIntegrationTest extends IntegrationBaseTest {
 
-@SpringJUnitWebConfig(classes = { IntegrationTestConfiguration.class })
-@DatabaseTestExtension
-public class PostImageControllerIntegrationTest {
-
-	@Autowired
-	private WebApplicationContext wac;
-
+    @Autowired
 	private MockMvc mockMvc;
-
-	@BeforeEach
-	public void setup() throws Exception {
-		mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
-	}
 
 	@ParameterizedTest
 	@CsvSource({"1", "2", "3", "4", "5"})

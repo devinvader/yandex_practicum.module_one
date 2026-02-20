@@ -1,11 +1,8 @@
 package ru.devinvader.blogapp.tests.services;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
-import ru.devinvader.blogapp.config.ServiceTestConfiguration;
 import ru.devinvader.blogapp.domain.Comment;
 import ru.devinvader.blogapp.dto.CommentDto;
 import ru.devinvader.blogapp.dto.CreateCommentRequestDto;
@@ -20,19 +17,13 @@ import java.util.Optional;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringJUnitConfig({ ServiceTestConfiguration.class })
-class CommentServiceTest {
+class CommentServiceTest extends ServiceBaseTest {
 
 	@Autowired
 	private CommentsRepository commentRepository;
 
 	@Autowired
 	private CommentService commentService;
-
-	@AfterEach
-	void resetMocks() {
-		reset(commentRepository);
-	}
 
 	@Test
 	void getPostComments_shouldReturnCommentsForPost() {

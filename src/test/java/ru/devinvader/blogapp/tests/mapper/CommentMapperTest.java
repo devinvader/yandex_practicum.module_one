@@ -2,9 +2,8 @@ package ru.devinvader.blogapp.tests.mapper;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+import org.springframework.boot.test.context.SpringBootTest;
 
-import ru.devinvader.blogapp.config.MapperTestConfiguration;
 import ru.devinvader.blogapp.domain.Comment;
 import ru.devinvader.blogapp.dto.CommentDto;
 import ru.devinvader.blogapp.dto.CreateCommentRequestDto;
@@ -13,7 +12,7 @@ import ru.devinvader.blogapp.mapper.CommentMapper;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringJUnitConfig(classes = MapperTestConfiguration.class)
+@SpringBootTest(classes = CommentMapper.class)
 class CommentMapperTest {
 
     @Autowired
